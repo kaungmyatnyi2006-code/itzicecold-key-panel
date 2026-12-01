@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITZICECOLD • Key Panel</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="top"><div class="brand"><span class="logo">◆</span><div><b>ITZICECOLD</b><small>LICENSE CONTROL CENTER</small></div></div><span class="online"><i></i> SYSTEM READY</span></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">SECURE LICENSE MANAGEMENT</p><h1>KEY <span>GENERATOR</span></h1><p class="muted">Manage access keys, subscriptions and device activation.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="admin">ADMIN PANEL</button><button class="tab" data-tab="user">USER LOGIN</button></nav>
+<section id="admin" class="panel">
+  <div id="adminLogin" class="card narrow">
+    <h2>Admin Login</h2><p class="muted">Sign in to manage license keys.</p>
+    <form id="adminForm"><label>USERNAME</label><input id="adminUser" autocomplete="username" required placeholder="admin"><label>PASSWORD</label><input id="adminPass" type="password" autocomplete="current-password" required placeholder="Enter password"><button class="primary full">ACCESS DASHBOARD</button></form>
+    <p class="hint">Initial credentials are set by the server owner in the .env file.</p>
+  </div>
+  <div id="dashboard" hidden>
+    <div class="dashhead"><div><h2>Admin Dashboard</h2><p class="muted">License overview and key controls</p></div><button id="logout" class="ghost">LOG OUT</button></div>
+    <div class="stats"><div class="stat"><small>TOTAL KEYS</small><b id="total">0</b></div><div class="stat"><small>ACTIVE</small><b class="green" id="active">0</b></div><div class="stat"><small>EXPIRED / REVOKED</small><b class="red" id="expired">0</b></div><div class="stat"><small>DEVICE BOUND</small><b id="bound">0</b></div></div>
+    <div class="card generator"><div><h3>Generate New Key</h3><p class="muted">Select a validity period.</p></div><div class="generate-row"><select id="duration"><option value="1">1 Day</option><option value="7">7 Days</option><option value="30">30 Days</option></select><button id="generate" class="primary">＋ GENERATE KEY</button></div><div id="newKey" class="newkey" hidden><code id="newKeyText"></code><button id="copyNew" class="ghost">COPY</button></div></div>
+    <div class="card"><div class="tablehead"><div><h3>License Keys</h3><p class="muted">Most recent 300 keys</p></div><button id="refresh" class="ghost">↻ REFRESH</button></div><div class="tablewrap"><table><thead><tr><th>KEY</th><th>DURATION</th><th>EXPIRES</th><th>STATUS</th><th>DEVICE</th><th>ACTION</th></tr></thead><tbody id="keys"></tbody></table></div></div>
+    <div class="card"><h3>Change Admin Password</h3><form id="passwordForm" class="passrow"><input id="newPassword" type="password" minlength="12" placeholder="New password (12+ characters)" required><button class="ghost">UPDATE PASSWORD</button></form></div>
+  </div>
+</section>
+<section id="user" class="panel" hidden>
+  <div class="card narrow">
+    <h2>User License Login</h2><p class="muted">Enter your license key to activate this device.</p>
+    <form id="userForm"><label>LICENSE KEY</label><input id="licenseKey" autocomplete="off" required placeholder="ITZ-XXXXXX-XXXXXX-XXXXXX"><label>DEVICE ID</label><div class="device"><input id="deviceId" readonly><button type="button" id="copyDevice" class="ghost">COPY</button></div><button class="primary full">ACTIVATE / LOGIN</button></form>
+    <div id="userResult" class="notice" hidden></div>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+</main><footer>ITZICECOLD PANEL <span>•</span> PRIVATE LICENSE MANAGEMENT</footer>
+<script src="/app.js"></script>
+</body></html>
